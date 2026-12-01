@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7A3412">
+<meta name="theme-color" content="#4A5D6C">
 <title>Dylan Ryan ::  Gallery &amp;  Shop</title>
 <meta property="og:title" content="Dylan Ryan :: Gallery &amp; Shop" />
 <meta property="og:description" content="Original art &amp; merch — new pieces every week, printed on shirts, sweatshirts, and posters." />
@@ -14,10 +14,10 @@
 <style>
 /* old geocities-ish look, keeping the beveled buttons + gross gray bg on purpose */
 :root{
-  --page:#E4D3B5; --ink:#F4E9D8; --ink-dark:#2B1F16; --link:#F0A04B; --vlink:#C9906A; --panel:#2B211A;
-  --frame-hi:#F3DDB8; --frame-lo:#9C6B3F; --accent:#B35A1C; --tile:#7A3412;
-  --head-1:#A94D19; --head-2:#7A3412; --bar:#E3C08A; --strip:#3B2A1E;
-  --nav-on:#B35A1C; --nav-hover:#E8AE58; --line:#8C6A47; --amber:#FFB347;
+  --page:#E6E9EB; --ink:#232A30; --ink-dark:#1B2229; --link:#3D6A8A; --vlink:#6B5F8A; --panel:#FAFAF8;
+  --frame-hi:#FFFFFF; --frame-lo:#AEB7BE; --accent:#5F7F96; --tile:#8FA3B2;
+  --head-1:#6F8596; --head-2:#4A5D6C; --bar:#D3DADF; --strip:#2A333B;
+  --nav-on:#5F7F96; --nav-hover:#C9D9E4; --line:#A9B3BB; --amber:#D5E4EE; --on-dark:#F4F6F7;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   box-sizing:border-box;
 }
@@ -32,9 +32,9 @@ img{max-width:100%;}
 .wrap{max-width:900px;margin:10px auto;padding:0 8px;}
 .bevel{background:var(--panel); border-top:2px solid var(--frame-hi); border-left:2px solid var(--frame-hi); border-bottom:2px solid var(--frame-lo); border-right:2px solid var(--frame-lo);}
 .bevel-in{border-top:2px solid var(--frame-lo); border-left:2px solid var(--frame-lo); border-bottom:2px solid var(--frame-hi); border-right:2px solid var(--frame-hi);}
-marquee,.marquee-fallback{background:var(--strip); color:var(--ink); font-family:"Courier New",monospace; padding:4px; font-size:13px;}
-header{ text-align:center; padding:14px 8px; background:linear-gradient(var(--head-1),var(--head-2)); color:var(--ink);}
-header h1{margin:4px 0; font-size:2.1em; text-shadow:2px 2px 0 #2B1308;}
+marquee,.marquee-fallback{background:var(--strip); color:var(--on-dark); font-family:"Courier New",monospace; padding:4px; font-size:13px;}
+header{ text-align:center; padding:14px 8px; background:linear-gradient(var(--head-1),var(--head-2)); color:var(--on-dark);}
+header h1{margin:4px 0; font-size:2.1em; text-shadow:2px 2px 0 #12181D;}
 header p{margin:2px 0; font-style:italic;}
 .blink{animation:blink 1s steps(1) infinite;}
 @keyframes blink{50%{opacity:0;}}
@@ -45,7 +45,7 @@ nav ul{list-style:none; margin:0; padding:0;}
 nav li{margin:3px 0;}
 nav a.navbtn{display:block; padding:4px 6px; text-decoration:none; color:var(--ink); background:var(--panel);}
 nav a.navbtn:hover{background:var(--nav-hover); color:var(--ink-dark);}
-nav a.navbtn.active{background:var(--nav-on); color:var(--ink);}
+nav a.navbtn.active{background:var(--nav-on); color:var(--on-dark);}
 main{flex:1; min-width:280px; padding:10px;}
 .section{display:none;}
 .section.active{display:block;}
@@ -59,7 +59,7 @@ table.info td{border:1px solid var(--line); padding:6px; vertical-align:top;}
 .thumb .swatch{width:100%; aspect-ratio:1; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; color:#444; background-size:cover; background-position:center;}
 .thumb.active .swatch{border-color:var(--accent);}
 .preview{margin-top:12px; text-align:center;}
-.preview .frame{display:inline-block; padding:8px; background:#F6EBD6;}
+.preview .frame{display:inline-block; padding:8px; background:#F2F4F6;}
 .preview .frame .preview-img{display:block; margin:0 auto; max-width:100%; max-height:70vh; width:auto; height:auto; border:3px double var(--ink-dark);}
 .preview h3{margin:8px 0 2px;}
 /* teaser video (home page) */
@@ -71,24 +71,24 @@ table.info td{border:1px solid var(--line); padding:6px; vertical-align:top;}
 .teaser video{ display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; }
 .sound-toggle{ position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); line-height:1.2; color:var(--ink); z-index:9000; }
 .btnbar{margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
-.collection-box{margin:0 0 16px; padding:8px; background:#4A2310; border-top:2px solid var(--nav-hover); border-left:2px solid var(--nav-hover); border-bottom:2px solid #7A3412; border-right:2px solid #7A3412;}
-.collection-box h3{margin:0 0 8px; padding:5px 8px; text-align:center; letter-spacing:2px; font-size:1.05em; background:linear-gradient(var(--head-1),var(--head-2)); color:var(--ink); text-shadow:1px 1px 0 #2B1308;}
+.collection-box{margin:0 0 16px; padding:8px; background:#2C3842; border-top:2px solid var(--nav-hover); border-left:2px solid var(--nav-hover); border-bottom:2px solid #3E5365; border-right:2px solid #3E5365;}
+.collection-box h3{margin:0 0 8px; padding:5px 8px; text-align:center; letter-spacing:2px; font-size:1.05em; background:linear-gradient(var(--head-1),var(--head-2)); color:var(--on-dark); text-shadow:1px 1px 0 #12181D;}
 #autumnGrid{grid-template-columns:repeat(3,1fr);}
 @media(max-width:600px){#autumnGrid{grid-template-columns:repeat(2,1fr);}}
 .shelf-label{margin:0 0 8px; padding:3px 8px; font-size:1em; background:var(--bar); color:var(--ink-dark);}
 .view-picker{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; width:100%;}
-.view-picker button.on{background:var(--nav-on);}
+.view-picker button.on{background:var(--nav-on); color:var(--on-dark);}
 button,.btn{font-family:inherit; font-size:.95em; color:var(--ink); padding:5px 12px; cursor:pointer; background:var(--panel); border-top:2px solid var(--frame-hi); border-left:2px solid var(--frame-hi); border-bottom:2px solid var(--frame-lo); border-right:2px solid var(--frame-lo);}
-button:hover,.btn:hover{background:#40301F;}
+button:hover,.btn:hover{background:#ECEFF1;}
 button:active,.btn:active{border-color:var(--frame-lo) var(--frame-hi) var(--frame-hi) var(--frame-lo);}
 .cart-list{list-style:none; padding:0; margin:0;}
 .cart-list li{display:flex; justify-content:space-between; border-bottom:1px dotted var(--line); padding:4px 0;}
-.badge{display:inline-block; background:var(--accent); color:var(--ink); padding:2px 6px; font-family:"Courier New",monospace; font-size:.75em;}
-footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
-.webring{display:flex; justify-content:space-between; background:var(--strip); color:var(--ink); padding:6px 10px; font-family:"Courier New",monospace; font-size:.8em;}
+.badge{display:inline-block; background:var(--accent); color:var(--on-dark); padding:2px 6px; font-family:"Courier New",monospace; font-size:.75em;}
+footer{text-align:center; font-size:.8em; padding:12px; color:#4A5762;}
+.webring{display:flex; justify-content:space-between; background:var(--strip); color:var(--on-dark); padding:6px 10px; font-family:"Courier New",monospace; font-size:.8em;}
 .webring a{color:var(--amber);}
 .overflow-x{overflow-x:auto;}
-.gbook-entry{border:1px solid var(--line); padding:6px; margin-bottom:6px; background:#F3E4C4; color:var(--ink-dark);}
+.gbook-entry{border:1px solid var(--line); padding:6px; margin-bottom:6px; background:#E6EAED; color:var(--ink-dark);}
 .hitctr span{background:#000;color:var(--amber);font-family:"Courier New",monospace;padding:1px 3px;}
 *, a, button, .btn, .navbtn, .thumb{cursor:none;}
 #doveCursor{
@@ -110,7 +110,7 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
 
 /* --- Lightbox --- */
 .lightbox-overlay{
-  display:none; position:fixed; inset:0; background:rgba(24,14,8,.88);
+  display:none; position:fixed; inset:0; background:rgba(16,20,24,.88);
   z-index:9998; align-items:center; justify-content:center; padding:20px;
 }
 .lightbox-overlay.open{display:flex;}
@@ -125,6 +125,122 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
 /* --- Scroll-in animation for thumbnails --- */
 .thumb{ opacity:0; transform:translateY(16px); transition:opacity .4s ease, transform .4s ease; }
 .thumb.in-view{ opacity:1; transform:translateY(0); }
+
+/* ================= WINTER / HOLIDAY SKIN =================
+   Seasonal presentation only: all original layout and scripts remain intact. */
+:root{
+  --page:#DCE4E9;
+  --ink:#222A2D;
+  --ink-dark:#172126;
+  --link:#8A343C;
+  --vlink:#66516E;
+  --panel:#F8F7F1;
+  --frame-hi:#FFFFFF;
+  --frame-lo:#8999A2;
+  --accent:#8A343C;
+  --tile:#A9BBC3;
+  --head-1:#29483F;
+  --head-2:#172D2A;
+  --bar:#D8E0DF;
+  --strip:#263A38;
+  --nav-on:#8A343C;
+  --nav-hover:#E8D6D0;
+  --line:#A6B5B9;
+  --amber:#D7BC7B;
+  --on-dark:#F8F4E9;
+}
+html,body{background-color:#DCE4E9;}
+body{
+  background-image:linear-gradient(180deg,#DCE4E9 0%,#E9E8E0 100%);
+}
+.wrap{max-width:920px;}
+header{
+  position:relative;
+  overflow:hidden;
+  padding:30px 8px 18px;
+  border:4px ridge #B99A60;
+  outline:1px solid #263A38;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(110,143,111,.45),transparent 65%),
+    linear-gradient(180deg,#315347 0%,#1C332F 55%,#172824 100%);
+  box-shadow:inset 0 0 22px rgba(0,0,0,.35);
+}
+header h1{
+  margin:9px 0 4px;
+  color:#F6F0DF;
+  letter-spacing:3px;
+  text-shadow:2px 2px 0 #101B19,0 0 12px rgba(223,197,137,.22);
+}
+header p{color:#E5D8B8;margin:3px 0;}
+.seasonal-banner{
+  margin-top:7px;
+  padding:6px 8px;
+  text-align:center;
+  color:#F8F1E6;
+  background:linear-gradient(90deg,#71343B,#8A4146 50%,#71343B);
+  border:2px ridge #C6A96D;
+  font:12px "Courier New",monospace;
+  letter-spacing:1px;
+  text-shadow:1px 1px #452329;
+}
+.layout{margin-top:8px;}
+.bevel{
+  background:var(--panel);
+  border-top:2px solid var(--frame-hi);
+  border-left:2px solid var(--frame-hi);
+  border-bottom:2px solid var(--frame-lo);
+  border-right:2px solid var(--frame-lo);
+}
+nav h2,.shelf-label{
+  background:linear-gradient(90deg,#D6E0DF,#E8E5D9);
+  border-bottom:1px solid #B99A60;
+}
+nav a.navbtn{border:1px solid transparent;}
+nav a.navbtn:hover{background:#E8D6D0;color:#702D35;border-color:#C6A96D;}
+nav a.navbtn.active{background:linear-gradient(90deg,#8A343C,#6D2932);color:#FFF8EC;}
+main.bevel{background:linear-gradient(145deg,#FBFAF4,#F0F1EB);}
+h2.title{
+  background:linear-gradient(90deg,#D6E0DF,#EAE5D9);
+  border-left:4px solid #315347;
+  border-bottom:1px solid #B99A60;
+}
+hr.rule{border-top:2px groove #B99A60;}
+.collection-box{
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,.08),transparent 35%),
+    #263A32;
+  border-top:2px solid #E5D6B7;
+  border-left:2px solid #E5D6B7;
+  border-bottom:2px solid #15251F;
+  border-right:2px solid #15251F;
+}
+.collection-box h3{
+  background:linear-gradient(90deg,#8A343C,#672B32);
+  border:1px solid #D2B778;
+}
+.preview .frame{background:#E8E4D9;border:1px solid #B99A60;}
+.thumb .swatch{background-color:#E5EAEB;border-color:#A6B5B9;}
+.thumb.active .swatch{border-color:#8A343C;}
+button,.btn{
+  border-top-color:#FFFFFF;border-left-color:#FFFFFF;
+  border-bottom-color:#8999A2;border-right-color:#8999A2;
+}
+button:hover,.btn:hover{background:#E8D6D0;color:#702D35;}
+.view-picker button.on,.badge{background:#315347;color:#FFF8EC;}
+.counter,.hitctr span{color:#D8BC7A;}
+footer{color:#46534F;}
+.webring{background:#263A38;border-top:2px solid #B99A60;}
+.webring a{color:#E4C77E;}
+.gbook-entry{background:#F0EEE5;}
+.lightbox-overlay{background:rgba(12,24,23,.92);}
+.lightbox-overlay .frame{background:#F8F7F1;border:3px ridge #B99A60;}
+.sound-toggle{background:#F8F7F1;}
+@media(max-width:600px){
+  header{padding-top:28px;}
+  header h1{font-size:1.8em;}
+  .seasonal-banner{font-size:10px;letter-spacing:.4px;}
+}
+
 </style>
 </head>
 <body>
@@ -133,7 +249,6 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
   <header>
     <h1>DYLAN RYAN</h1>
     <p>~ original art &amp; merch ~</p>
-    <p><span class="blink">●</span> new art every week <span class="blink">●</span></p>
   </header>
 
   <div class="layout">
@@ -154,7 +269,7 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
       <section id="home" class="section active">
         <h2 class="title">:: HOME ::</h2>
         <p>Hi, I'm <b>Dylan Ryan</b>. This is a gallery of my art and a shop where you can get it printed on shirts, hats, a sweatshirt, stickers, and posters through Printify.</p>
-        <!-- Halloween homepage video -->
+        <!-- Halloween homepage video taken down 12-01-26. To restore, uncomment.
         <div class="teaser bevel-in">
           <video autoplay muted loop playsinline controls preload="metadata"
                  aria-label="Halloween video by Dylan Ryan">
@@ -162,6 +277,7 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
             Your browser does not support HTML5 video.
           </video>
         </div>
+        -->
 
       </section>
 
@@ -174,12 +290,14 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
       <section id="shop" class="section">
         <h2 class="title">:: SHOP ::</h2>
         <p style="font-size:.9em">Pick a piece. Look at the different colors offered, some have specific designs. Checkout happens on my Printify storefront. It's safer, automatic, and I don't have to touch your credit card info.</p>
+        <!-- AUTUMN COLLECTION box taken down 12-01-26. To restore next fall, uncomment this block, the autumn items in ART, and the buildGrid autumn line.
         <div class="collection-box">
           <h3>🍂 AUTUMN COLLECTION 🍂</h3>
           <div class="gallery-grid" id="autumnGrid"></div>
         </div>
+        -->
 
-        <h3 class="shelf-label">MORE PIECES</h3>
+        <h3 class="shelf-label">ALL PIECES</h3>
         <div class="gallery-grid" id="shopGrid"></div>
       </section>
 
@@ -208,7 +326,7 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
                   data-reactions-enabled="1"
                   data-emit-metadata="0"
                   data-input-position="bottom"
-                  data-theme="preferred_color_scheme"
+                  data-theme="light"
                   data-lang="en"
                   crossorigin="anonymous"
                   async>
@@ -247,6 +365,7 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#5A4333;}
 <script>
 // printify links go here, update prices whenever they change em on their end
 const ART = [
+  /* AUTUMN DROP taken down 12-01-26 (restore next fall by removing this comment wrapper)
   // ---- AUTUMN DROP ---- (collection:"autumn" puts a piece in the autumn box; remove it to move a piece to the regular shelf)
   // images = every picture for ONE product (colors / front / back). imageLabels = the button names, same order.
   // url left empty = no Buy button yet. Printify links + prices filled in.
@@ -256,6 +375,7 @@ const ART = [
   {id:9, collection:"autumn", title:"Don't You Miss...", images:["dontyoumissblack.jpg","dontyoumisswhite.jpg"], imageLabels:["Black","White"], product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/32584687"},
   {id:10, collection:"autumn", title:"Autumn's Garden", images:["autumngardenbrown.jpg","autumngardenred.jpg"], imageLabels:["Brown","Red"], product:"Hat", price:"$39.99", url:"https://dylanryan.printify.me/product/32584682"},
   {id:11, collection:"autumn", title:"Peace + Love / Leaves + Foxes", image:"stickerpack.png", product:"Sticker Pack", price:"$6.99", url:"https://dylanryan.printify.me/product/32584671"},
+  */
   // ---- EARLIER PIECES ----
   {id:1, title:"Always Watching", image:"stacked-eyes.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321287"},
   {id:2, title:"Nothing Sacred", image:"abstract-surveillance.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321259"},
@@ -303,7 +423,7 @@ function buildGrid(targetId, mode){
   observeThumbs(targetId);
 }
 buildGrid("galleryGrid","gallery");
-buildGrid("autumnGrid","autumn");
+// buildGrid("autumnGrid","autumn"); // autumn collection taken down 12-01-26
 buildGrid("shopGrid","shop");
 
 function attachThumbHandlers(targetId){
