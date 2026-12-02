@@ -11,6 +11,9 @@
 <meta property="og:url" content="https://dylanryan.world/" />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" href="dylanryanbl1x1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* old geocities-ish look, keeping the beveled buttons + gross gray bg on purpose */
 :root{
@@ -149,9 +152,9 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#4A5762;}
   --amber:#D7BC7B;
   --on-dark:#F8F4E9;
 }
-html,body{background-color:#DCE4E9;}
+html,body{background-color:#4A1219;}
 body{
-  background-image:linear-gradient(180deg,#DCE4E9 0%,#E9E8E0 100%);
+  background-image:linear-gradient(180deg,#4A1219 0%,#2E0A10 100%);
 }
 .wrap{max-width:920px;}
 header{
@@ -235,6 +238,10 @@ footer{color:#46534F;}
 .lightbox-overlay{background:rgba(12,24,23,.92);}
 .lightbox-overlay .frame{background:#F8F7F1;border:3px ridge #B99A60;}
 .sound-toggle{background:#F8F7F1;}
+/* custom font: keep GothikSteel.ttf in the same folder as index.html */
+@font-face{font-family:"Gothik Steel"; src:url("GothikSteel.ttf") format("truetype"); font-display:swap;}
+header h1{font-family:"Gothik Steel","Times New Roman",Times,serif; font-weight:400;}
+nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font-weight:700; letter-spacing:2px;}
 @media(max-width:600px){
   header{padding-top:28px;}
   header h1{font-size:1.8em;}
