@@ -120,6 +120,12 @@ footer{text-align:center; font-size:.8em; padding:12px; color:#4A5762;}
 .lightbox-overlay .frame{max-width:90vw; max-height:90vh; position:relative; padding:32px 10px 0 10px;}
 .lightbox-body{position:relative; display:flex; align-items:center; justify-content:center;}
 .lightbox-overlay img{max-width:100%; max-height:72vh; display:block; margin:0 auto; border:3px double var(--ink-dark);}
+#zoomView{display:none; position:fixed; inset:0; overflow:auto; z-index:10000; background:#000;}
+#zoomView.open{display:block;}
+#zoomView img{display:block; width:min(250%, 3000px); max-width:none; margin:0 auto;}
+/* see-through designs need a backdrop: white normally, dark for white lettering */
+#lightboxImg, #zoomView img{background:#fff;}
+#lightboxImg[src*="whtext"], #zoomView img[src*="whtext"]{background:#333;}
 .lightbox-close{position:absolute; top:4px; right:4px; width:24px; height:24px; font-size:12px; line-height:1; z-index:2; padding:0;}
 .lightbox-nav{position:fixed; top:50%; transform:translateY(-50%); font-size:1.4em; padding:4px 10px; z-index:9999;}
 .lightbox-nav.prev{left:20px;} .lightbox-nav.next{right:20px;}
@@ -397,14 +403,14 @@ const ART = [
   {id:11, collection:"autumn", title:"Peace + Love / Leaves + Foxes", image:"stickerpack.png", product:"Sticker Pack", price:"$6.99", url:"https://dylanryan.printify.me/product/32584671"},
   */
   // ---- CHRISTMAS DROP ---- (paste each Printify link into url; price is optional)
-  {id:12, collection:"christmas", title:"Taxidermy Reindeer (Black and White)", image:"blackwhitereindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696041"},
-  {id:13, collection:"christmas", title:"Christmas Patent (Blue and White)", image:"blueandwhitepatent.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696026"},
-  {id:14, collection:"christmas", title:"Christmas Patent (Black and White)", image:"whiteandblackpatent.jpg", product:"Shirt", price:"$20.05", url:"https://dylanryan.printify.me/product/36696002"},
-  {id:15, collection:"christmas", title:"Thermal Map Cross", image:"thermalcross.jpg", product:"Shirt", price:"$15.99", url:"https://dylanryan.printify.me/product/36696050"},
-  {id:16, collection:"christmas", title:"Merry Christmas Vintage Graphic", image:"merrychristmas.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36695992"},
-  {id:17, collection:"christmas", title:"Have You Been Good? Christmas Elf", image:"haveyoubeengood.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696073"},
-  {id:18, collection:"christmas", title:"Advent Calendar Forest Scene", image:"forestscene.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696003"},
-  {id:19, collection:"christmas", title:"Taxidermy Reindeer (Color)", image:"coloreindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696027"},
+  {id:12, design:["reindeerbw.webp"], collection:"christmas", title:"Taxidermy Reindeer (Black and White)", image:"blackwhitereindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696041"},
+  {id:13, design:["patentdesignbluewhite.webp"], collection:"christmas", title:"Christmas Patent (Blue and White)", image:"blueandwhitepatent.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696026"},
+  {id:14, design:["patentshirtblackwhite.webp"], collection:"christmas", title:"Christmas Patent (Black and White)", image:"whiteandblackpatent.jpg", product:"Shirt", price:"$20.05", url:"https://dylanryan.printify.me/product/36696002"},
+  {id:15, design:["crossrainbow.webp"], collection:"christmas", title:"Thermal Map Cross", image:"thermalcross.jpg", product:"Shirt", price:"$15.99", url:"https://dylanryan.printify.me/product/36696050"},
+  {id:16, design:["merry_christmas_from_dylan_ryan_design.webp"], collection:"christmas", title:"Merry Christmas Vintage Graphic", image:"merrychristmas.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36695992"},
+  {id:17, design:["haveyoubeengoodbltext.webp", "haveyoubeengoodwhtext.webp"], designLabels:["Design: Black Text","Design: White Text"], collection:"christmas", title:"Have You Been Good? Christmas Elf", image:"haveyoubeengood.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696073"},
+  {id:18, design:["december25poster.webp"], collection:"christmas", title:"Advent Calendar Forest Scene", image:"forestscene.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696003"},
+  {id:19, design:["reindeercolor.webp"], collection:"christmas", title:"Taxidermy Reindeer (Color)", image:"coloreindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696027"},
   // ---- EARLIER PIECES ----
   {id:1, title:"Always Watching", image:"stacked-eyes.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321287"},
   {id:2, title:"Nothing Sacred", image:"abstract-surveillance.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321259"},
@@ -551,7 +557,11 @@ function openLightbox(mode, id){
   showLightboxItem();
   document.getElementById("lightbox").classList.add("open");
 }
-function itemImages(a){ return (a.images && a.images.length) ? a.images : [a.image]; }
+// add design:["filename.webp"] to a piece to get a "Full Design" button
+function itemImages(a){
+  const pics = (a.images && a.images.length) ? a.images : [a.image];
+  return pics.concat(a.design || []);
+}
 function showLightboxItem(){
   const a = lightboxData[lightboxIndex];
   const pics = itemImages(a);
@@ -568,7 +578,9 @@ function showLightboxItem(){
     picker.className = "view-picker";
     const btns = pics.map((src, i) => {
       const b = document.createElement("button");
-      b.textContent = (a.imageLabels && a.imageLabels[i]) || ("View " + (i + 1));
+      const first = pics.length - (a.design || []).length; // where the designs start
+      b.textContent = i >= first ? ((a.designLabels && a.designLabels[i - first]) || "Full Design")
+        : (a.imageLabels && a.imageLabels[i]) || (first === 1 ? "Product" : "View " + (i + 1));
       b.addEventListener("click", ()=>{
         img.src = src;
         img.alt = a.title + " (" + b.textContent + ")";
@@ -608,6 +620,26 @@ document.addEventListener("keydown", (e)=>{
   if(e.key === "ArrowLeft") document.getElementById("lightboxPrev").click();
   if(e.key === "ArrowRight") document.getElementById("lightboxNext").click();
 });
+
+// tap a picture to zoom in, tap again to close (drag/scroll to look around)
+const zoom = document.createElement("div");
+zoom.id = "zoomView";
+const zoomImg = document.createElement("img");
+zoom.appendChild(zoomImg);
+document.body.appendChild(zoom);
+document.getElementById("lightboxImg").addEventListener("click", (e)=>{
+  const r = e.target.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  zoomImg.src = e.target.src;
+  zoomImg.alt = e.target.alt;
+  zoom.classList.add("open");
+  zoomImg.decode().catch(()=>{}).then(()=>{ // jump to the spot that was tapped
+    zoom.scrollLeft = x * zoomImg.width - zoom.clientWidth / 2;
+    zoom.scrollTop = y * zoomImg.height - zoom.clientHeight / 2;
+  });
+});
+zoom.addEventListener("click", ()=> zoom.classList.remove("open"));
+document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") zoom.classList.remove("open"); });
 
 // dove cursor thing, spent way too long on this lol
 const cursorEl = document.createElement("div");
