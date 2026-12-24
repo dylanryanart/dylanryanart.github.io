@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4A5D6C">
-<title>Dylan Ryan ::  Gallery &amp;  Shop</title>
-<meta property="og:title" content="Dylan Ryan :: Gallery &amp; Shop" />
+<title>Dylan Ryan Gallery &amp; Shop</title>
+<meta property="og:title" content="Dylan Ryan Gallery &amp; Shop" />
 <meta property="og:description" content="Original art &amp; merch — new pieces every week, printed on shirts, sweatshirts, and posters." />
 <meta property="og:image" content="https://dylanryan.world/dylanryanbl1x1.png" />
 <meta property="og:url" content="https://dylanryan.world/" />
@@ -59,7 +59,7 @@ table.info{border-collapse:collapse; width:100%;}
 table.info td{border:1px solid var(--line); padding:6px; vertical-align:top;}
 .gallery-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; overflow-x:auto;}
 .thumb{cursor:pointer; padding:4px; text-align:center; font-size:11px;}
-.thumb .swatch{width:100%; aspect-ratio:1; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; color:#444; background-size:cover; background-position:center;}
+.thumb .swatch{width:100%; aspect-ratio:1; border:none; display:flex; align-items:center; justify-content:center; color:#444; background-size:cover; background-position:center;}
 .thumb.active .swatch{border-color:var(--accent);}
 .preview{margin-top:12px; text-align:center;}
 .preview .frame{display:inline-block; padding:8px; background:#F2F4F6;}
@@ -76,8 +76,8 @@ table.info td{border:1px solid var(--line); padding:6px; vertical-align:top;}
 .btnbar{margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
 .collection-box{margin:0 0 16px; padding:8px; background:#2C3842; border-top:2px solid var(--nav-hover); border-left:2px solid var(--nav-hover); border-bottom:2px solid #3E5365; border-right:2px solid #3E5365;}
 .collection-box h3{margin:0 0 8px; padding:5px 8px; text-align:center; letter-spacing:2px; font-size:1.05em; background:linear-gradient(var(--head-1),var(--head-2)); color:var(--on-dark); text-shadow:1px 1px 0 #12181D;}
-#autumnGrid{grid-template-columns:repeat(3,1fr);}
-@media(max-width:600px){#autumnGrid{grid-template-columns:repeat(2,1fr);}}
+#autumnGrid,#christmasGrid{grid-template-columns:repeat(3,1fr);}
+@media(max-width:600px){#autumnGrid,#christmasGrid{grid-template-columns:repeat(2,1fr);}}
 .shelf-label{margin:0 0 8px; padding:3px 8px; font-size:1em; background:var(--bar); color:var(--ink-dark);}
 .view-picker{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; width:100%;}
 .view-picker button.on{background:var(--nav-on); color:var(--on-dark);}
@@ -274,7 +274,7 @@ nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font
     <main class="bevel">
 
       <section id="home" class="section active">
-        <h2 class="title">:: HOME ::</h2>
+        <h2 class="title">HOME</h2>
         <p>Hi, I'm <b>Dylan Ryan</b>. This is a gallery of my art and a shop where you can get it printed on shirts, hats, a sweatshirt, stickers, and posters through Printify.</p>
         <!-- Halloween homepage video taken down 12-01-26. To restore, uncomment.
         <div class="teaser bevel-in">
@@ -289,13 +289,13 @@ nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font
       </section>
 
       <section id="gallery" class="section">
-        <h2 class="title">:: GALLERY ::</h2>
+        <h2 class="title">GALLERY</h2>
         <p style="font-size:.9em">Click a piece to view it larger.</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </section>
 
       <section id="shop" class="section">
-        <h2 class="title">:: SHOP ::</h2>
+        <h2 class="title">SHOP</h2>
         <p style="font-size:.9em">Pick a piece. Look at the different colors offered, some have specific designs. Checkout happens on my Printify storefront. It's safer, automatic, and I don't have to touch your credit card info.</p>
         <!-- AUTUMN COLLECTION box taken down 12-01-26. To restore next fall, uncomment this block, the autumn items in ART, and the buildGrid autumn line.
         <div class="collection-box">
@@ -304,12 +304,17 @@ nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font
         </div>
         -->
 
+        <div class="collection-box">
+          <h3>🎄 CHRISTMAS COLLECTION 🎄</h3>
+          <div class="gallery-grid" id="christmasGrid"></div>
+        </div>
+
         <h3 class="shelf-label">ALL PIECES</h3>
         <div class="gallery-grid" id="shopGrid"></div>
       </section>
 
       <section id="about" class="section">
-        <h2 class="title">:: ABOUT ::</h2>
+        <h2 class="title">ABOUT</h2>
         <table class="info">
           <tr><td>
             <p><b>Dylan Ryan</b><br>23 year old musician, mixed media designer, video editor from New York. </p>
@@ -319,7 +324,7 @@ nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font
       </section>
 
       <section id="guestbook" class="section">
-        <h2 class="title">:: GUESTBOOK ::</h2>
+        <h2 class="title">GUESTBOOK</h2>
         <p style="font-size:.85em">Leave a note! Sign in with GitHub to post (powered by giscus).</p>
         <!-- giscus config, don't touch the repo-id/category-id unless it breaks -->
         <div class="bevel-in" style="padding:8px;">
@@ -383,6 +388,15 @@ const ART = [
   {id:10, collection:"autumn", title:"Autumn's Garden", images:["autumngardenbrown.jpg","autumngardenred.jpg"], imageLabels:["Brown","Red"], product:"Hat", price:"$39.99", url:"https://dylanryan.printify.me/product/32584682"},
   {id:11, collection:"autumn", title:"Peace + Love / Leaves + Foxes", image:"stickerpack.png", product:"Sticker Pack", price:"$6.99", url:"https://dylanryan.printify.me/product/32584671"},
   */
+  // ---- CHRISTMAS DROP ---- (paste each Printify link into url; price is optional)
+  {id:12, collection:"christmas", title:"Taxidermy Reindeer (Black and White)", image:"blackwhitereindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696041"},
+  {id:13, collection:"christmas", title:"Christmas Patent (Blue and White)", image:"blueandwhitepatent.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696026"},
+  {id:14, collection:"christmas", title:"Christmas Patent (Black and White)", image:"blackandwhitepatent.jpg", product:"Shirt", price:"$20.05", url:"https://dylanryan.printify.me/product/36696002"},
+  {id:15, collection:"christmas", title:"Thermal Map Cross", image:"thermalcross.jpg", product:"Shirt", price:"$15.99", url:"https://dylanryan.printify.me/product/36696050"},
+  {id:16, collection:"christmas", title:"Merry Christmas Vintage Graphic", image:"merrychristmas.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36695992"},
+  {id:17, collection:"christmas", title:"Have You Been Good? Christmas Elf", image:"haveyoubeengood.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696073"},
+  {id:18, collection:"christmas", title:"Advent Calendar Forest Scene", image:"forestscene.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696003"},
+  {id:19, collection:"christmas", title:"Taxidermy Reindeer (Color)", image:"coloreindeer.jpg", product:"Shirt", price:"$19.99", url:"https://dylanryan.printify.me/product/36696027"},
   // ---- EARLIER PIECES ----
   {id:1, title:"Always Watching", image:"stacked-eyes.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321287"},
   {id:2, title:"Nothing Sacred", image:"abstract-surveillance.jpg", product:"Shirt", price:"$25.99", url:"https://dylanryan.printify.me/product/32321259"},
@@ -410,7 +424,8 @@ const GALLERY = [
 // which pieces each box shows (lightbox arrows stay inside the same box)
 function dataFor(mode){
   if(mode === "autumn") return ART.filter(a => a.collection === "autumn");
-  if(mode === "shop")   return ART.filter(a => a.collection !== "autumn");
+  if(mode === "shop")   return ART.filter(a => !a.collection);
+  if(mode === "christmas") return ART.filter(a => a.collection === "christmas");
   return GALLERY;
 }
 
@@ -431,6 +446,7 @@ function buildGrid(targetId, mode){
 }
 buildGrid("galleryGrid","gallery");
 // buildGrid("autumnGrid","autumn"); // autumn collection taken down 12-01-26
+buildGrid("christmasGrid","christmas");
 buildGrid("shopGrid","shop");
 
 function attachThumbHandlers(targetId){
@@ -536,7 +552,7 @@ function showLightboxItem(){
   }
   if(a.url){
     const buy = document.createElement("button");
-    buy.textContent = `🛍 Buy this ${a.product} · ${a.price}`;
+    buy.textContent = `🛍 Buy this ${a.product}` + (a.price ? ` · ${a.price}` : "");
     buy.addEventListener("click", ()=> window.open(a.url, "_blank"));
     bar.appendChild(buy);
   }
