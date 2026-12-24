@@ -276,6 +276,14 @@ nav h2,h2.title{font-family:"Cinzel",Georgia,"Times New Roman",Times,serif; font
       <section id="home" class="section active">
         <h2 class="title">HOME</h2>
         <p>Hi, I'm <b>Dylan Ryan</b>. This is a gallery of my art and a shop where you can get it printed on shirts, hats, a sweatshirt, stickers, and posters through Printify.</p>
+        <div class="teaser bevel-in">
+          <video autoplay muted loop playsinline controls preload="metadata"
+                 aria-label="Christmas video by Dylan Ryan">
+            <source src="christmasvidfinal.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+
         <!-- Halloween homepage video taken down 12-01-26. To restore, uncomment.
         <div class="teaser bevel-in">
           <video autoplay muted loop playsinline controls preload="metadata"
@@ -500,7 +508,7 @@ function syncSoundIcon(){
 ["play","playing","pause","ended","error"].forEach(ev => siteAudio.addEventListener(ev, syncSoundIcon));
 syncSoundIcon();
 function firstInteraction(e){
-  if(audioStarted) return;
+  if(audioStarted || videoAudible()) return;
   if(e.target.closest && e.target.closest("#soundToggle")) return; // button handles itself
   audioStarted = true;
   setSound(true);
@@ -508,8 +516,31 @@ function firstInteraction(e){
 ["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, firstInteraction));
 soundBtn.addEventListener("click", ()=>{
   audioStarted = true; // manual choice wins over auto-start
+  if(siteAudio.paused && homeVideo) homeVideo.muted = true; // music on = video muted
+  resumeMusic = false;
   setSound(siteAudio.paused);
 });
+
+// pause the site music while the home video has its sound on, bring it back after
+const homeVideo = document.querySelector("#home .teaser video");
+let resumeMusic = false;
+function videoAudible(){
+  return !!homeVideo && !homeVideo.paused && !homeVideo.muted && homeVideo.volume > 0;
+}
+if(homeVideo){
+  ["play","pause","volumechange"].forEach(ev => homeVideo.addEventListener(ev, ()=>{
+    if(videoAudible()){
+      if(!siteAudio.paused){ resumeMusic = true; setSound(false); }
+    } else if(resumeMusic){
+      resumeMusic = false;
+      setSound(true);
+    }
+  }));
+  // mute the video once it's off screen (scrolled away or another tab)
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting) homeVideo.muted = true;
+  }).observe(homeVideo);
+}
 
 // --- Lightbox logic ---
 let lightboxData = [], lightboxIndex = 0;
